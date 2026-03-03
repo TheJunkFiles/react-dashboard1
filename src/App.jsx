@@ -3,7 +3,7 @@ import './App.css'
 import tshirtImg from './assets/tshirt.jfif'
 import jeansImg from './assets/jeans.jfif'
 import hoodieImg from './assets/hoodie.jfif'
-import blazerImg from './assets/bazer.jfif'
+import blazerImg from './assets/blazer.jfif'
 
 const ProductCard = ({ image, price, title }) => {
   return (
@@ -22,8 +22,9 @@ const ProductCard = ({ image, price, title }) => {
   );
 };
 
-const SidebarItem = ({ icon, label, active }) => (
-  <div className={`flex items-center space-x-4 p-3 rounded-lg cursor-pointer ${active ? 'bg-white text-purple-600' : 'text-gray-400 hover:text-white'}`}>
+const SidebarItem = ({ icon, label, active,onClick }) => (
+  <div onClick={onClick}
+   className={`flex items-center space-x-4 p-3 rounded-lg cursor-pointer transition-all ${active ? 'bg-white text-purple-600 shadow-md' : 'text-gray-400 hover:text-white'}`}>
     <span>{icon}</span>
     <span className="font-medium">{label}</span>
   </div>
@@ -31,7 +32,8 @@ const SidebarItem = ({ icon, label, active }) => (
 
 
 export default function Dashboard() {
-  
+  // 'activeTab' holds the value, 'setActiveTab' is the function to change it
+  const [activeTab, setActiveTab] = useState('Sales Product');
   return (
     <div className="flex min-h-screen bg-gray-100">
       {/* SIDEBAR */}
@@ -44,9 +46,9 @@ export default function Dashboard() {
           </div>
         </div>
         <nav className="space-y-4">
-          <SidebarItem icon="🏠" label="Home" />
-          <SidebarItem icon="📈" label="Statistic" active={true}/>
-          <SidebarItem icon="🛒" label="Sales Product"  />
+          <SidebarItem icon="🏠" label="Home"  active={activeTab === 'Home'}  onClick={() => setActiveTab('Home')}/>
+          <SidebarItem icon="📈" label="Statistic" active={activeTab === 'Statistic'}  onClick={() => setActiveTab('Statistic')}/>
+          <SidebarItem icon="🛒" label="Sales Product"  active={activeTab === 'Sales Product'}  onClick={() => setActiveTab('Sales Product')}/>
         </nav>
       </div>
 
